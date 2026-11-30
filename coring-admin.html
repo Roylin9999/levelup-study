@@ -115,6 +115,7 @@ const qOf = w => WEEK_QUESTIONS[w] || (data.subs.find(x=>x.week===w)?.answers ||
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ss = { get(k){try{return sessionStorage.getItem(k)}catch(e){return null}}, set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}} };
+const SK = "lu_admin";
 let data = null, WEEK_DATES_PRE;
 
 async function load(code){
@@ -153,7 +154,7 @@ function render(){
         <span class="ct">${r.c}/${LIST_N}${r.c>=LIST_N?" 🎉":""}</span></summary>
       <div class="meta">${r.l?`最後更新：${esc((r.l.updated_at||"").replace("T"," ").slice(0,16))}`:"還沒開始填"}｜已交作業 ${hw[r.n]||0} 週</div>
       ${items.length ? `<table><tr><th>#</th><th>姓名</th><th>關係／備註</th></tr>${items.map(x=>`<tr><td>${x.i}</td><td>${esc(x.a)}</td><td>${esc(x.b)}</td></tr>`).join("")}</table>
-        <div class="act"><button class="btn small" data-copy="${esc(r.n)}">複製這份名單</button></div>` : `<p class="empty">名單是空的</p>`}
+        <div class="act"><button class="btn small" data-reset="${esc(r.n)}" style="background:#fff;color:var(--ink);margin-right:8px">重設密碼</button><button class="btn small" data-copy="${esc(r.n)}">複製這份名單</button></div>` : `<p class="empty">名單是空的</p>`}
     </details>`;
   }).join("") : `<p class="empty">找不到符合的結果</p>`;
 }
@@ -211,6 +212,17 @@ document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
 });
 
 $("#people").onclick = async e=>{
+  const rb = e.target.closest("[data-reset]");
+  if (rb){
+    const n = rb.dataset.reset;
+    if (!confirm(`重設「${n}」的名單密碼？\n名單內容會保留。請 ${n} 回到學習站，輸入一組新密碼後按「打開我的名單」，再按一次儲存，新密碼就生效。`)) return;
+    try{
+      const r = await fetch(GROUP?`/api/${GROUP}/admin/resetpin`:`/api/admin/resetpin`,{method:"POST",headers:{"Content-Type":"application/json","X-Admin-Code":ss.get(SK)||""},body:JSON.stringify({name:n})});
+      const j = await r.json(); if (!r.ok) throw new Error(j.error||"重設失敗");
+      rb.textContent = "已重設 ✓";
+    }catch(err){ rb.textContent = "重設失敗"; alert(err.message); }
+    return;
+  }
   const b = e.target.closest("[data-copy]"); if (!b) return;
   const l = data.lists.find(x=>x.name===b.dataset.copy); if (!l) return;
   const txt = `${l.name} 的名單\n` + l.items.map((x,i)=>x[0]?`${i+1}. ${x[0]}${x[1]?"（"+x[1]+"）":""}`:"").filter(Boolean).join("\n");

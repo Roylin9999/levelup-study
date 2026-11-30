@@ -103,7 +103,7 @@ export default {
       if (!/^\d{4,8}$/.test(pin)) return json({ error: "密碼請輸入 4–8 位數字" }, 400);
       const h = await hashPin(name, pin);
       const row = await env.DB.prepare(`SELECT pin_hash, items FROM ${T_LIST} WHERE name = ?`).bind(name).first();
-      if (row && row.pin_hash !== h) return json({ error: "密碼不正確（忘記密碼請找忠嶢重設）" }, 403);
+      if (row && row.pin_hash && row.pin_hash !== h) return json({ error: "密碼不正確（忘記密碼請找 Leader 重設）" }, 403);  // pin_hash 空白＝已被 Leader 重設，這次輸入的密碼就是新密碼
 
       if (url.pathname === "/api/list/get") return json({ items: row ? JSON.parse(row.items) : [] });
 
@@ -113,12 +113,21 @@ export default {
       const now = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 19);
       await env.DB.prepare(
         `INSERT INTO ${T_LIST} (name, pin_hash, items, count, updated_at) VALUES (?, ?, ?, ?, ?)
-         ON CONFLICT(name) DO UPDATE SET items = excluded.items, count = excluded.count, updated_at = excluded.updated_at`
+         ON CONFLICT(name) DO UPDATE SET pin_hash = excluded.pin_hash, items = excluded.items, count = excluded.count, updated_at = excluded.updated_at`
       ).bind(name, h, JSON.stringify(items), count, now).run();
       return json({ ok: true, count });
     }
 
     // ===== Leader 後台：看全部名單（只有設定了 ADMIN_CODE_<群組> 機密的群組才開放）=====
+    // Leader 後台：重設某位夥伴的名單密碼（名單內容保留）
+    if (url.pathname === "/api/admin/resetpin" && request.method === "POST") {
+      const key = "ADMIN_CODE" + (grp ? "_" + grp.toUpperCase() : "");
+      if (!env[key] || (request.headers.get("X-Admin-Code") || "") !== env[key]) return json({ error: "後台密碼不正確" }, 403);
+      let b; try { b = await request.json(); } catch { return json({ error: "資料格式錯誤" }, 400); }
+      const r = await env.DB.prepare(`UPDATE ${T_LIST} SET pin_hash = '' WHERE name = ?`).bind(String(b.name || "")).run();
+      return json({ ok: true, changed: r.meta ? r.meta.changes : undefined });
+    }
+
     if (url.pathname === "/api/admin/lists") {
       const key = "ADMIN_CODE" + (grp ? "_" + grp.toUpperCase() : "");
       const code = env[key];
