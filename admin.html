@@ -91,6 +91,10 @@ td:first-child,th:first-child{width:3em;text-align:right;color:var(--ink2)}
       <div class="hwhead"><b id="hwTitle"></b><button class="btn small" id="hwCopy">複製這週全部作業</button></div>
       <div id="hwList"></div>
       <div class="missing" id="hwMissing"></div>
+      <div class="tools" style="margin-top:12px">
+        <button class="btn small" id="cpTodo">📋 複製「還沒交」提醒</button>
+        <button class="btn small" id="cpDone" style="background:var(--green)">📋 複製「已交」表揚</button>
+      </div>
     </div>
     <div class="card" id="vShare" hidden>
       <div class="weeks" id="shWeeks"></div>
@@ -181,6 +185,11 @@ $("#shCopy").onclick = async ()=>{
 };
 
 /* ---- 作業 ---- */
+const SITE_URL = "https://levelup.wellstoryhall.com";   // 提醒文案裡放的學習站網址
+async function copyBtn(btn, txt, label){
+  try{ await navigator.clipboard.writeText(txt); btn.textContent = "已複製 ✓"; }catch(e){ btn.textContent = "複製失敗"; }
+  setTimeout(()=>{ btn.textContent = label; }, 1500);
+}
 const todayTPE = new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
 const WEEK_DATES = ["2026-11-25","2026-12-02","2026-12-09","2026-12-16","2026-12-23","2026-12-30","2027-01-06","2027-01-13","2027-01-20","2027-01-27","2027-02-03"];
 let hwWeek = HW_WEEKS[0];
@@ -200,6 +209,22 @@ function renderHw(){
   const miss = MEMBERS.filter(n=>!done.has(n));
   $("#hwMissing").innerHTML = miss.length ? `還沒交（${miss.length}）：` + miss.map(n=>`<span>${esc(n)}</span>`).join("") : "🎉 全員都交了！";
 }
+$("#cpTodo").onclick = ()=>{
+  const done = new Set(data.subs.filter(s=>s.week===hwWeek).map(s=>s.name));
+  const miss = MEMBERS.filter(n=>!done.has(n)), wl = WEEK_LABELS[hwWeek-1];
+  const txt = miss.length
+    ? `🌱 ${wl}作業溫馨提醒 🌱\n\n${miss.map(n=>"@"+n).join(" ")}\n\n記得到學習站交${wl}的作業喔～\n還沒做完也沒關係，先寫進度，之後再回來更新就好 💪\n👉 ${SITE_URL}\n\n我們一起 Level Up！🔥`
+    : `🎉 ${wl}作業全員到齊！大家太棒了 👏`;
+  copyBtn($("#cpTodo"), txt, "📋 複製「還沒交」提醒");
+};
+$("#cpDone").onclick = ()=>{
+  const done = data.subs.filter(s=>s.week===hwWeek).map(s=>s.name).sort((a,b)=>MEMBERS.indexOf(a)-MEMBERS.indexOf(b));
+  const wl = WEEK_LABELS[hwWeek-1];
+  const txt = done.length
+    ? `👏 ${wl}作業已完成 ${done.length}/${MEMBERS.length} 👏\n\n${done.map(n=>"✅ "+n).join("\n")}\n\n謝謝大家的行動！還沒交的夥伴，一起跟上 💪\n👉 ${SITE_URL}`
+    : `${wl}作業還沒有人交，一起當第一個吧！🔥\n👉 ${SITE_URL}`;
+  copyBtn($("#cpDone"), txt, "📋 複製「已交」表揚");
+};
 $("#hwWeeks").onclick = e=>{ const b = e.target.closest("[data-w]"); if (!b) return; hwWeek = +b.dataset.w; renderHw(); };
 $("#hwCopy").onclick = async ()=>{
   const list = data.subs.filter(s=>s.week===hwWeek).sort((a,b)=>MEMBERS.indexOf(a.name)-MEMBERS.indexOf(b.name));
