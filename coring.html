@@ -163,68 +163,79 @@ footer{color:#8C6B55}
 .tasks span{font-size:.88rem;color:var(--muted)}
 .tasks strong{color:var(--text);font-size:1rem}
 .kpimgs{display:grid;gap:12px;margin-top:14px}.kpimgs a{display:block;text-decoration:none;color:inherit}.kpimgs img{display:block;width:100%;border-radius:14px;border:2px solid var(--line)}.kpimgs span{display:block;font-size:.85rem;color:var(--muted);margin-top:4px;text-align:center}
+#langBtn{position:absolute;top:10px;right:10px;z-index:50;display:flex;align-items:center;gap:2px;font-family:inherit;font-size:.85rem;font-weight:700;
+  padding:5px 10px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--muted);box-shadow:0 3px 0 var(--line);cursor:pointer;line-height:1.2}
+#langBtn span{padding:2px 6px;border-radius:999px}
+#langBtn span.on{background:var(--gold);color:#fff}
+header{padding-top:34px}
+html[lang=en] header h1{font-size:1.85rem}
+header h1 .lv{white-space:nowrap}
+@media(max-width:520px){.row2{grid-template-columns:minmax(0,1fr)}}
+.bar{grid-template-columns:88px minmax(0,1fr) 52px}
+.bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
+<button id="langBtn" type="button" aria-label="切換語言 Switch language"><span data-l="zh">中</span>／<span data-l="en">EN</span></button>
 <div class="wrap">
-  <div id="demo" hidden style="background:rgba(61,123,255,.2);border:1px solid var(--blue);border-radius:10px;padding:6px 12px;font-size:.85rem;text-align:center">👀 預覽模式：還沒接上資料庫，交的作業只會留在這個畫面</div>
+  <div id="demo" hidden style="background:rgba(61,123,255,.2);border:1px solid var(--blue);border-radius:10px;padding:6px 12px;font-size:.85rem;text-align:center" data-en="👀 Preview mode: not connected to the database yet — anything you submit stays on this screen only">👀 預覽模式：還沒接上資料庫，交的作業只會留在這個畫面</div>
   <header>
-    <div class="en">ASIA RISES: LEVEL UP TOGETHER</div>
-    <h1><span class="gold">全亞洲啟動・一起</span> <span class="lv">LEVEL UP</span></h1>
-    <div class="tagline"><span class="gold">打造百萬美金認知培訓｜Coring 學習站</span></div>
-    <p>每週三 21:00–22:15 Zoom｜上完課一起交作業、一起晉升 💪</p>
+    <div class="en" data-en="ASIA RISES: LEVEL UP TOGETHER">亞洲崛起・攜手 LEVEL UP</div>
+    <h1><span class="gold" data-en="Asia Rises,">全亞洲啟動・一起</span> <span class="lv">LEVEL UP</span></h1>
+    <div class="tagline"><span class="gold" data-en="Million-Dollar Mindset Training｜Coring Study Hub">打造百萬美金認知培訓｜Coring 學習站</span></div>
+    <p data-en="Every Wednesday 9:00–10:15 pm on Zoom｜Learn together, do the homework together, level up together 💪">每週三 21:00–22:15 Zoom｜上完課一起交作業、一起晉升 💪</p>
   </header>
 
   <div class="card">
-    <h2>🌏 課程總覽</h2>
+    <h2 data-en="🌏 Program Overview">🌏 課程總覽</h2>
     <details open>
-      <summary>🎯 這三個月的目標</summary>
-      <div class="big">買 <b>3</b> 張票・親自推薦 <b>2</b> 人・完成 <b>1500BV</b></div>
-      <div>✅ 你要立即準備：<span class="pill">30 個名單</span></div>
+      <summary data-en="🎯 Goals for These 3 Months">🎯 這三個月的目標</summary>
+      <div class="big" data-en="Buy <b>3</b> tickets・Sponsor <b>2</b> people・Hit <b>1,500 BV</b>">買 <b>3</b> 張票・親自推薦 <b>2</b> 人・完成 <b>1500BV</b></div>
+      <div data-en="✅ Get started now: <span class=&quot;pill&quot;>Your 30-name list</span>">✅ 你要立即準備：<span class="pill">30 個名單</span></div>
     </details>
     <details>
-      <summary>⏱ 每堂課流程（12/9 起 75 分鐘，21:00–22:15）</summary>
+      <summary data-en="⏱ Session Flow (75 min from Dec 9, 9:00–10:15 pm)">⏱ 每堂課流程（12/9 起 75 分鐘，21:00–22:15）</summary>
       <div class="flow">
-        <div>教練課（史詩級教練傳授祕籍）<em>18 分鐘</em></div>
-        <div>明星商品組合成功經驗分享<em>8 分鐘</em></div>
-        <div>夥伴成功經驗分享 1<em>8 分鐘</em></div>
-        <div>夥伴成功經驗分享 2<em>8 分鐘</em></div>
-        <div>全亞洲晉升表揚<em>10 分鐘</em></div>
-        <div>執行教練總結（天使／魔鬼／瘋婆子輪流）<em>8 分鐘</em></div>
+        <div data-en="Coach session (an epic coach shares their secrets)<em>18 min</em>">教練課（史詩級教練傳授祕籍）<em>18 分鐘</em></div>
+        <div data-en="Star product combo success story<em>8 min</em>">明星商品組合成功經驗分享<em>8 分鐘</em></div>
+        <div data-en="Partner success story 1<em>8 min</em>">夥伴成功經驗分享 1<em>8 分鐘</em></div>
+        <div data-en="Partner success story 2<em>8 min</em>">夥伴成功經驗分享 2<em>8 分鐘</em></div>
+        <div data-en="Asia-wide promotion recognition<em>10 min</em>">全亞洲晉升表揚<em>10 分鐘</em></div>
+        <div data-en="Executive coach wrap-up (Angel / Devil / Wild coach in turn)<em>8 min</em>">執行教練總結（天使／魔鬼／瘋婆子輪流）<em>8 分鐘</em></div>
       </div>
     </details>
     <details>
-      <summary>🔥 驚人的溢出效應・迎向翻身契機</summary>
+      <summary data-en="🔥 The Spillover Effect · Your Turning Point">🔥 驚人的溢出效應・迎向翻身契機</summary>
       <div class="steps">
-        <span>驚人的溢出效應</span><span>延燒一年的動力</span><span>建立新領導班班底的機會</span>
-        <span>可能加碼的收益</span><span>全員翻身的墊腳石</span>
+        <span data-en="An amazing spillover effect">驚人的溢出效應</span><span data-en="Momentum that lasts all year">延燒一年的動力</span><span data-en="A chance to build a new leadership team">建立新領導班班底的機會</span>
+        <span data-en="Possible extra earnings">可能加碼的收益</span><span data-en="A stepping stone for everyone to turn things around">全員翻身的墊腳石</span>
       </div>
     </details>
     <details>
-      <summary>📈 倍增收益與晉升計畫</summary>
+      <summary data-en="📈 Double Earnings & Promotion Plan">📈 倍增收益與晉升計畫</summary>
       <table class="earn" id="earn"></table>
-      <p class="note">現金收益為大會簡報的預估數字，總計 $1,028,500。</p>
+      <p class="note" data-en="Cash earnings are estimates from the convention slides. Total: $1,028,500.">現金收益為大會簡報的預估數字，總計 $1,028,500。</p>
     </details>
     <details>
-      <summary>🎟 2027 大會</summary>
+      <summary data-en="🎟 2027 Conventions">🎟 2027 大會</summary>
       <div class="people">
-        <div>2027 美安台灣全國年會<small>2027/5/7–5/9｜台北南港展覽館 1 館</small></div>
-        <div>SEACON 2027 東南亞年會<small>2027/5/21–5/23</small></div>
-        <div>Annual Convention 2027<small>2027/5/14–5/16</small></div>
+        <div data-en="Market Taiwan Annual Convention 2027<small>May 7–9, 2027｜Taipei Nangang Exhibition Center, Hall 1</small>">2027 美安台灣全國年會<small>2027/5/7–5/9｜台北南港展覽館 1 館</small></div>
+        <div data-en="SEACON 2027 Southeast Asia Convention<small>May 21–23, 2027</small>">SEACON 2027 東南亞年會<small>2027/5/21–5/23</small></div>
+        <div data-en="Annual Convention 2027<small>May 14–16, 2027</small>">2027 年會<small>2027/5/14–5/16</small></div>
       </div>
     </details>
     <details>
-      <summary>👑 史詩級顧問團</summary>
+      <summary data-en="👑 Epic Advisory Team">👑 史詩級顧問團</summary>
       <div class="people" id="advisors"></div>
     </details>
     <details>
-      <summary>🏅 史詩級教練團</summary>
+      <summary data-en="🏅 Epic Coach Team">🏅 史詩級教練團</summary>
       <div class="people" id="coaches"></div>
     </details>
   </div>
 
   <div class="card">
-    <h2>📅 選擇週次</h2>
+    <h2 data-en="📅 Pick a Week">📅 選擇週次</h2>
     <div class="weeks" id="weeks"></div>
   </div>
 
@@ -234,48 +245,48 @@ footer{color:#8C6B55}
   </div>
 
   <div class="card" id="listCard" hidden>
-    <h2>📝 我的 30 個名單 <span class="tag" id="listTag">0 / 30</span></h2>
-    <p class="note" style="margin:0 0 6px">名單內容只有你自己和 Leader 看得到（用個人密碼保護），其他夥伴只看得到你寫了幾個。</p>
+    <h2><span data-en="📝 My 30-Name List">📝 我的 30 個名單</span> <span class="tag" id="listTag">0 / 30</span></h2>
+    <p class="note" style="margin:0 0 6px" data-en="Only you and your Leader can see your list (protected by your own PIN). Other partners only see how many names you've added.">名單內容只有你自己和 Leader 看得到（用個人密碼保護），其他夥伴只看得到你寫了幾個。</p>
     <div class="row2">
-      <div><label for="lwho">我是誰</label><select id="lwho"></select></div>
-      <div><label for="lpin">個人密碼（4–8 位數字）</label><input id="lpin" type="password" inputmode="numeric" autocomplete="off" placeholder="第一次儲存＝設定密碼"></div>
+      <div><label for="lwho" data-en="I am">我是誰</label><select id="lwho"></select></div>
+      <div><label for="lpin" data-en="Personal PIN (4–8 digits)">個人密碼（4–8 位數字）</label><input id="lpin" type="password" inputmode="numeric" autocomplete="off" placeholder="第一次儲存＝設定密碼" data-en-ph="First save sets your PIN"></div>
     </div>
-    <button class="btn" id="lopen" type="button">打開我的名單</button>
+    <button class="btn" id="lopen" type="button" data-en="Open My List">打開我的名單</button>
     <div class="msg" id="lmsg"></div>
     <div id="lbox" hidden>
-      <div class="lrow" style="margin-top:12px"><span></span><b style="font-size:.85rem">姓名</b><b style="font-size:.85rem">關係／備註</b></div>
+      <div class="lrow" style="margin-top:12px"><span></span><b style="font-size:.85rem" data-en="Name">姓名</b><b style="font-size:.85rem" data-en="Relationship / Notes">關係／備註</b></div>
       <div id="lrows"></div>
-      <button class="btn" id="lsave" type="button">儲存名單</button>
+      <button class="btn" id="lsave" type="button" data-en="Save My List">儲存名單</button>
       <div class="msg" id="lmsg2"></div>
     </div>
   </div>
 
   <div class="card" id="progCard" hidden>
-    <h2>🏁 30 名單進度</h2>
+    <h2 data-en="🏁 30-Name List Progress">🏁 30 名單進度</h2>
     <div id="bars"></div>
   </div>
 
   <div class="card" id="shareCard">
-    <h2>💬 會後會分享 <span class="tag" id="shareTag"></span></h2>
-    <label for="swho">我是誰</label>
+    <h2><span data-en="💬 After-Session Sharing">💬 會後會分享</span> <span class="tag" id="shareTag"></span></h2>
+    <label for="swho" data-en="I am">我是誰</label>
     <select id="swho"></select>
-    <label for="stext">今晚會後會，我想分享…</label>
-    <textarea id="stext" placeholder="收穫、心得、想鼓勵夥伴的話都可以"></textarea>
+    <label for="stext" data-en="What I'd like to share from tonight…">今晚會後會，我想分享…</label>
+    <textarea id="stext" placeholder="收穫、心得、想鼓勵夥伴的話都可以" data-en-ph="Takeaways, thoughts, or a shout-out to a partner"></textarea>
     <button class="btn" id="ssend" type="button">送出分享</button>
     <div class="msg" id="smsg"></div>
     <div class="subs" id="shares" style="margin-top:14px"></div>
   </div>
 
   <div class="card" id="hwCard">
-    <h2>✍️ 小作業 <span class="tag" id="hwTag"></span></h2>
+    <h2><span data-en="✍️ Homework">✍️ 小作業</span> <span class="tag" id="hwTag"></span></h2>
     <div id="tasks"></div>
     <form id="form">
-      <label for="who">我是誰</label>
+      <label for="who" data-en="I am">我是誰</label>
       <select id="who" required></select>
       <div id="qs"></div>
       <div id="codeBox" hidden>
-        <label for="code">團隊通關碼</label>
-        <input id="code" type="password" autocomplete="off" placeholder="群組公告的通關碼">
+        <label for="code" data-en="Team passcode">團隊通關碼</label>
+        <input id="code" type="password" autocomplete="off" placeholder="群組公告的通關碼" data-en-ph="Passcode posted in the group">
       </div>
       <button class="btn" id="send" type="submit">交作業</button>
       <div class="msg" id="msg"></div>
@@ -283,18 +294,17 @@ footer{color:#8C6B55}
   </div>
 
   <div class="card" id="subsCard">
-    <h2>👀 大家的作業 <span class="tag" id="subCount">0</span></h2>
+    <h2><span data-en="👀 Everyone's Homework">👀 大家的作業</span> <span class="tag" id="subCount">0</span></h2>
     <div class="subs" id="subs"><p class="empty">載入中…</p></div>
   </div>
 
   <div class="card">
-    <h2>🏆 繳交進度</h2>
+    <h2 data-en="🏆 Submission Tracker">🏆 繳交進度</h2>
     <div class="grid" id="grid"></div>
   </div>
 
-  <footer>LEVEL UP Coring・一起上課、一起 Level Up</footer>
+  <footer data-en="LEVEL UP Coring・Learn together, Level Up together">LEVEL UP Coring・一起上課、一起 Level Up</footer>
 </div>
-
 <script>
 /* ==================== 可編輯設定（每週更新改這裡） ==================== */
 
@@ -341,9 +351,180 @@ const COACHES = [["蔡昌志 & 林孟涵","執行副總裁級"],["Katherine Yin"
   ["丁沛然","高級顧問經理級"],["李竣豪 & 林瑞婷","執行顧問經理級"],["吳柏樺","總顧問經理級"],["Ng Ai Ping","總顧問經理級"],
   ["Martin Hui","總顧問經理級"],["Kevin Ng","顧問經理級"],["Maryza Surya","經理級"]];
 
+/* ==================== 英文版內容（和上面 WEEKS 一一對應；沒寫的欄位會顯示中文） ==================== */
+const WEEKS_EN = [
+ {
+  "label": "Prep Week",
+  "title": "Set the standard, build the rhythm, go all in",
+  "points": [
+   "🏆 What winning looks like (by Feb 5): personally sponsor 2, complete 1,500 BV, get 3 tickets. Start with the easy one — tickets are the simplest, and there's a bonus for buying before this Sunday night.",
+   "💪 Our job is to finish, not to be perfect. Commit to 100% — getting halfway is still great.",
+   "📝 Your 30-name list in 3 groups: ① 10 friends you've approached before who never followed up (it's not a No, it's a Not yet) ② 10 preferred customers, or people you'd love to talk to but haven't had the courage ③ 10 former partners who've gone inactive.",
+   "💬 Ice-breaker: “Hey! It's been a while — hope you're doing well? There's something I'd like to chat with you about. Reply when you're free.” Once they reply, talk with a senior UnFranchise Owner about how to set up a meeting.",
+   "🤝 Meet in person whenever you can — if it's within a 3-hour drive, go. You're training how to connect with people, the most important long-term skill.",
+   "📱 Join both groups (your country group + your lead coach group): confirm, pin it, turn on notifications. Check in at least twice a day — like, cheer, comment.",
+   "📸 Six ways to use the group: post action photos, share tips, pass on info, encourage each other, ask questions, ask for resources. Post win or lose — when you move, the whole team catches fire.",
+   "🌟 Sharing is giving, replying is support, encouraging others is contributing — put the three together and that's a leader.",
+   "🧭 Two core principles: be proactive and honest (no anxiety, nothing you'll regret, don't recruit someone you'll regret); go all in and work as a team (your results grow with how close the team is).",
+   "📔 Meng-Han: show up and really get involved. Every night, write down what you gained today — complete your “Level Up 70-Day Gratitude Journal”.",
+   "📣 Johnny: declare your goal publicly (e.g. Master UFO, Chairman's Challenge). Declaring it tells the universe exactly what you're ordering."
+  ],
+  "speakers": [
+   "Sophia Ma · Devil Coach",
+   "林孟涵 Meng-Han · Wild Coach",
+   "Johnny Huang · Angel Coach"
+  ],
+  "tasks": [
+   [
+    "Finish your 30-name list",
+    "Sort them into the 3 groups"
+   ],
+   [
+    "Do 2 meetings this week",
+    "Any format, but in person is better — stay true to one-on-one marketing"
+   ],
+   [
+    "Share in both groups",
+    "Whatever your results, post action photos, insights or encouragement for partners"
+   ]
+  ],
+  "questions": [
+   "30-name list: have you sorted all 3 groups? (Fill in your names under “My 30-Name List” above)",
+   "2 meetings this week: who did you meet, and how did it go?",
+   "Sharing in both groups: what did you share? (action photos, insights or encouragement)"
+  ]
+ },
+ {
+  "label": "Week 1",
+  "title": "",
+  "images": [
+   "My Action Pledge",
+   "Week 1 Assignments",
+   "Prospect Assessment Form (FORMHD)"
+  ],
+  "points": [
+   "⏳ 65 days to Feb 5! Goals: everyone personally sponsors 2, retails 1,500 BV, and buys 3 annual tickets.",
+   "🧭 李峻豪 & 林瑞婷 | Get yourself ready and take stock: the bottom of your UnFranchise qualification report shows your left and right points. Every qualifying check depends on how strong the “strong seven” behind you are.",
+   "📈 Points come from three places: ① retail (earns points and builds your confidence) ② recruiting ③ your team's product usage. An action plan isn't just writing it down — it's what you actually do next.",
+   "🏅 Starting the Challenge Award: print it out → check what you can finish first → get retail ahead of target. Hit MUFO in Q1, focus on recruiting in Q2; if no one joins yet, they become your prospects for the next challenge.",
+   "📇 Following up your 30 names: rank them A–D by how close you are, use FORMHD and an interaction log, and talk it through with a senior partner.",
+   "🔁 If you're doing Level Up, do the Challenge Award too! Don't stop after Feb 5 — let it become a habit. Practise sharing; even when things don't work out, speaking up builds courage.",
+   "🛍 李遠晟 | Wellness trio: OPC, NAD+, digestive enzymes. Open with three questions — Sleeping well lately? How's your eating been? Is work wearing you out? Share your own experience and customer stories, and repeat orders follow naturally.",
+   "🌟 Jasmine Som (Hong Kong): no sales background, yet sold 20 bottles of NAD+ at one gathering; recruited 2 partners in 3 weeks and got her first check in 6 weeks. Don't argue with a hard No — note it and try again next time. Be bold, be thoughtful, have thick skin. Let friends keep trying products, and check in two weeks after a sale. To do well at Market America, attend GMTSS and get your convention tickets.",
+   "💪 蔡金宏: it all started with loving the products. Run at least one product class a month; don't wait for orders to retail — go for it. Promotion isn't a solo thing; you can lift the people around you. If I can do it, everyone can do it even better.",
+   "🎤 Johnny Huang's wrap-up: products are the foundation, people bring the creativity. Find your belief and every action has energy. Dare to speak up and you've already won — one opener is enough (“Happy birthday!”, “Long time no see!”). Do what you should and let results follow: ask → listen → encourage → invite. Even your boss's boss could become a partner!",
+   "✋ My action pledge: join every session on time and stay till the end; complete every assignment from my coach; post in the group and engage actively.",
+   "⏰ From next week, sessions run 75 minutes: 9:00–10:15 pm."
+  ],
+  "speakers": [
+   "李峻豪 & 林瑞婷 · Coaches",
+   "李遠晟 · Product combo",
+   "Jasmine Som (Hong Kong) · Success story",
+   "蔡金宏 · Success story",
+   "Johnny Huang · Wrap-up"
+  ],
+  "tasks": [
+   [
+    "Set up 2 one-on-one meetings",
+    "Meet face to face and practise connecting with people"
+   ],
+   [
+    "Retail 150 BV",
+    "Complete 150 BV in retail this week"
+   ],
+   [
+    "Join a partner for at least one two-on-one",
+    "Go along to a partner's meeting and support each other"
+   ],
+   [
+    "Share in the group",
+    "However much you get done, post your updates, photos, insights, or encouragement for others"
+   ]
+  ],
+  "questions": [
+   "2 one-on-one meetings: who did you meet, and how did it go?",
+   "Retail 150 BV: how much so far, and which products?",
+   "Two-on-one with a partner: who did you join, and how did it go?",
+   "Group sharing: what did you share (photos, insights or encouragement)?"
+  ]
+ },
+ {
+  "label": "Week 2",
+  "speakers": [
+   "Katherine Yin · Field Vice President (FVP)"
+  ]
+ },
+ {
+  "label": "Week 3",
+  "speakers": [
+   "Steven Hu · Director (DIR)",
+   "Martin Hui · National Supervising Coordinator (NSC)"
+  ]
+ },
+ {
+  "label": "Week 4",
+  "speakers": [
+   "李竣豪 & 林瑞婷 · Executive Supervising Coordinator (ESC)"
+  ]
+ },
+ {
+  "label": "Week 5",
+  "speakers": [
+   "Ng Ai Ping · National Supervising Coordinator (NSC)"
+  ]
+ },
+ {
+  "label": "Week 6",
+  "speakers": [
+   "吳柏樺 · National Supervising Coordinator (NSC)"
+  ]
+ },
+ {
+  "label": "Week 7",
+  "speakers": [
+   "丁沛然 · Director (DIR)"
+  ]
+ },
+ {
+  "label": "Week 8",
+  "speakers": [
+   "Kevin Ng · Supervising Coordinator (SC)"
+  ]
+ },
+ {
+  "label": "Week 9",
+  "speakers": [
+   "柳元涵 · Executive Director"
+  ]
+ },
+ {
+  "label": "Celebration",
+  "speakers": [
+   "Loren Ridinger · Co-Founder & CEO",
+   "Marc Ashley · President & COO, Market America Worldwide"
+  ]
+ }
+];
+const ADVISORS_EN = ["President & COO, Market America Worldwide", "Chief Growth Officer", "Regional General Manager – Market Asia, Taiwan & Hong Kong", "Regional Head of Sales – Market Asia, Taiwan & Hong Kong", "International Field Chairman", "International Field President", "Executive Field Vice President", "Executive Field Vice President", "Executive Director"];
+const COACHES_EN = ["Executive Field Vice President", "Field Vice President", "Executive Director", "Director", "Director", "Executive Supervising Coordinator", "National Supervising Coordinator", "National Supervising Coordinator", "National Supervising Coordinator", "Supervising Coordinator", "Executive Coordinator"];
+
 /* ==================== 以下不用改 ==================== */
 
 const $ = s => document.querySelector(s);
+/* ---- 中／EN 語言切換（記在這台裝置的瀏覽器） ---- */
+let LANG = (()=>{ try{ return localStorage.getItem("lu_lang")==="en" ? "en" : "zh"; }catch(e){ return "zh"; } })();
+const EN = () => LANG==="en";
+const T = (zh,en) => EN() ? en : zh;
+function wk(i,f){ const e = WEEKS_EN[i]; return (EN() && e && e[f]!=null) ? e[f] : WEEKS[i][f]; }
+const ERR_EN = {"密碼不正確":"Wrong PIN","密碼不正確（忘記密碼請找 Leader 重設）":"Wrong PIN (ask your Leader to reset it if you forgot)","通關碼不正確":"Wrong team passcode","至少填一題再送出喔":"Please answer at least one question first","請選擇名字":"Please choose your name","密碼請輸入 4–8 位數字":"PIN must be 4–8 digits","送出失敗":"Couldn't submit — please try again","週次錯誤":"Invalid week","資料格式錯誤":"Something went wrong — please try again"};
+const errT = m => EN() ? (ERR_EN[m] || m) : m;
+function applyStatic(){
+  document.documentElement.lang = EN() ? "en" : "zh-Hant";
+  document.querySelectorAll("[data-en]").forEach(el=>{ if (el.dataset.zh===undefined) el.dataset.zh = el.innerHTML; el.innerHTML = EN() ? el.dataset.en : el.dataset.zh; });
+  document.querySelectorAll("[data-en-ph]").forEach(el=>{ if (el.dataset.zhPh===undefined) el.dataset.zhPh = el.placeholder; el.placeholder = EN() ? el.dataset.enPh : el.dataset.zhPh; });
+  document.querySelectorAll("#langBtn [data-l]").forEach(x=>x.classList.toggle("on", x.dataset.l===LANG));
+  document.title = T("LEVEL UP Coring 學習站","LEVEL UP Coring Study Hub");
+}
 const store = {
   get(k){ try{return localStorage.getItem(k)}catch(e){return null} },
   set(k,v){ try{localStorage.setItem(k,v)}catch(e){} }
@@ -356,25 +537,26 @@ let cur = 0, subs = [], needCode = false;
 // 預設選「最近一堂已上過（或今天）的課」
 WEEKS.forEach((w,i)=>{ if (w.date <= todayTPE) cur = i; });
 
-function qsOf(i){ return WEEKS[i].questions || DEFAULT_QUESTIONS; }
+function qsOf(i){ return wk(i,'questions') || DEFAULT_QUESTIONS; }
 
 function renderWeeks(){
   $("#weeks").innerHTML = WEEKS.map((w,i)=>`
     <button class="wk ${i===cur?"on":""} ${w.date>todayTPE?"future":""}" data-i="${i}">
-      <b>${esc(w.label)}</b><small>${md(w.date)}</small>
+      <b>${esc(wk(i,'label'))}</b><small>${md(w.date)}</small>
     </button>`).join("");
   $("#weeks").querySelectorAll(".wk").forEach(b=>b.onclick=()=>{ cur=+b.dataset.i; refresh(); });
   const on = $("#weeks .on"); if (on) on.scrollIntoView({inline:"center",block:"nearest"});
 }
 
 function renderKP(){
-  const w = WEEKS[cur];
-  $("#kpTitle").textContent = `📌 ${w.label}重點整理${w.title?"｜"+w.title:""}`;
-  const sp = (w.speakers||[]).length ? `<div class="speakers">${w.speakers.map(x=>`<span>${esc(x)}</span>`).join("")}</div>` : "";
-  $("#kp").innerHTML = sp + (w.points.length
-    ? `<ol>${w.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>`
-    : `<p class="empty">${w.date>todayTPE?`${md(w.date)} 上課後更新 ⏳`:"重點整理準備中，上完課後更新 ✨"}</p>`);
-  if ((w.images||[]).length) $("#kp").innerHTML += `<div class="kpimgs">${w.images.map(x=>`<a href="${esc(x[0])}" target="_blank" rel="noopener"><img src="${esc(x[0])}" alt="${esc(x[1])}" loading="lazy"><span>${esc(x[1])}</span></a>`).join("")}</div>`;
+  const w = WEEKS[cur], label = wk(cur,'label'), title = wk(cur,'title'), pts = wk(cur,'points')||[], sps = wk(cur,'speakers')||[];
+  $("#kpTitle").textContent = T(`📌 ${label}重點整理${title?"｜"+title:""}`, `📌 ${label} Key Takeaways${title?" | "+title:""}`);
+  const sp = sps.length ? `<div class="speakers">${sps.map(x=>`<span>${esc(x)}</span>`).join("")}</div>` : "";
+  $("#kp").innerHTML = sp + (pts.length
+    ? `<ol>${pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>`
+    : `<p class="empty">${w.date>todayTPE?T(`${md(w.date)} 上課後更新 ⏳`,`Updated after the ${md(w.date)} session ⏳`):T("重點整理準備中，上完課後更新 ✨","Takeaways coming soon — updated after the session ✨")}</p>`);
+  const capEn = (WEEKS_EN[cur]||{}).images || [];
+  if ((w.images||[]).length) $("#kp").innerHTML += `<div class="kpimgs">${w.images.map((x,k)=>{ const c = EN() && capEn[k] ? capEn[k] : x[1]; return `<a href="${esc(x[0])}" target="_blank" rel="noopener"><img src="${esc(x[0])}" alt="${esc(c)}" loading="lazy"><span>${esc(c)}</span></a>`; }).join("")}</div>`;
 }
 
 function renderForm(){
@@ -385,13 +567,13 @@ function renderForm(){
   $("#listCard").hidden = !nl; $("#progCard").hidden = !nl;
   if (nl) loadBars();
   if (off) return;
-  $("#hwTag").textContent = `${WEEKS[cur].label}・${md(WEEKS[cur].date)}`;
-  const tk = WEEKS[cur].tasks || [];
-  if (pending){ $("#tasks").innerHTML = `<p class="empty">📢 本週作業由教練在 ${md(WEEKS[cur].date)} 課程中布達，上完課後更新</p>`; $("#qs").innerHTML = ""; return; }
+  $("#hwTag").textContent = `${wk(cur,'label')}・${md(WEEKS[cur].date)}`;
+  const tk = wk(cur,'tasks') || [];
+  if (pending){ $("#tasks").innerHTML = `<p class="empty">${T(`📢 本週作業由教練在 ${md(WEEKS[cur].date)} 課程中布達，上完課後更新`,`📢 This week's homework will be announced by the coach in the ${md(WEEKS[cur].date)} session — check back after class`)}</p>`; $("#qs").innerHTML = ""; return; }
   $("#tasks").innerHTML = tk.length ? `<div class="tasks">${tk.map((t,i)=>`<div><b>${String(i+1).padStart(2,"0")}</b><span><strong>${esc(t[0])}</strong>${esc(t[1]||"")}</span></div>`).join("")}</div>` : "";
   $("#qs").innerHTML = qsOf(cur).map((q,i)=>`
     <label for="q${i}">${i+1}. ${esc(q)}</label>
-    <textarea id="q${i}" placeholder="還沒做完也可以先寫進度，之後再回來更新"></textarea>`).join("");
+    <textarea id="q${i}" placeholder="${T("還沒做完也可以先寫進度，之後再回來更新","Not done yet? Write your progress now and update it later")}"></textarea>`).join("");
   fillMine();
 }
 
@@ -400,30 +582,30 @@ function fillMine(){
   const name = $("#who").value;
   const mine = subs.find(s=>s.name===name);
   qsOf(cur).forEach((_,i)=>{ $("#q"+i).value = mine ? (mine.answers[i]||"") : ""; });
-  $("#send").textContent = mine ? "更新我的作業" : "交作業";
+  $("#send").textContent = mine ? T("更新我的作業","Update My Homework") : T("交作業","Submit Homework");
   $("#msg").textContent = ""; $("#msg").className = "msg";
 }
 
 function renderSubs(){
   $("#subCount").textContent = `${subs.length} / ${MEMBERS.length}`;
-  if (!subs.length){ $("#subs").innerHTML = `<p class="empty">還沒有人交，當第一個吧！🔥</p>`; return; }
+  if (!subs.length){ $("#subs").innerHTML = `<p class="empty">${T("還沒有人交，當第一個吧！🔥","No one has submitted yet — be the first! 🔥")}</p>`; return; }
   const qs = qsOf(cur);
   const order = n => { const i = MEMBERS.indexOf(n); return i<0?999:i; };
   $("#subs").innerHTML = [...subs].sort((a,b)=>order(a.name)-order(b.name)).map(s=>`
     <div class="sub">
       <div class="who">${esc(s.name)}<time>${esc((s.updated_at||"").slice(5,16).replace("T"," "))}</time></div>
-      ${qs.map((q,i)=>`<div class="q">${esc(q)}</div><div class="a">${esc(s.answers[i]||"（還沒填）")}</div>`).join("")}
+      ${qs.map((q,i)=>`<div class="q">${esc(q)}</div><div class="a">${esc(s.answers[i]||T("（還沒填）","(not filled in yet)"))}</div>`).join("")}
     </div>`).join("");
 }
 
 async function loadSubs(){
   if (WEEKS[cur].noHomework || !qsOf(cur).length) return;
-  $("#subs").innerHTML = `<p class="empty">載入中…</p>`;
+  $("#subs").innerHTML = `<p class="empty">${T("載入中…","Loading…")}</p>`;
   try{
     const j = await api("GET",`/api/submissions?week=${cur+1}`);
     needCode = !!j.needCode; $("#codeBox").hidden = !needCode;
     subs = j.items || [];
-  }catch(e){ subs = []; $("#subs").innerHTML = `<p class="empty">讀取失敗，請重新整理</p>`; return; }
+  }catch(e){ subs = []; $("#subs").innerHTML = `<p class="empty">${T("讀取失敗，請重新整理","Couldn't load — please refresh the page")}</p>`; return; }
   renderSubs(); fillMine();
 }
 
@@ -432,7 +614,7 @@ async function loadGrid(){
   try{ done = (await api("GET","/api/progress")).items || []; }catch(e){}
   const has = new Set(done.map(d=>d.week+"|"+d.name));
   const hw = WEEKS.map((w,i)=>({w,i})).filter(x=>!x.w.noHomework);
-  const head = `<tr><th>夥伴</th>${hw.map(({i})=>`<th>${i===0?"準":i===WEEKS.length-1?"慶":i}</th>`).join("")}<th>合計</th></tr>`;
+  const head = `<tr><th>${T("夥伴","Partner")}</th>${hw.map(({i})=>`<th>${i===0?T("準","P"):i===WEEKS.length-1?T("慶","🎓"):i}</th>`).join("")}<th>${T("合計","Total")}</th></tr>`;
   const rows = MEMBERS.map(n=>{
     let c = 0;
     const cells = hw.map(({i})=>{ const y = has.has((i+1)+"|"+n); if(y)c++; return `<td><span class="dot ${y?"y":""}"></span></td>`; }).join("");
@@ -441,7 +623,8 @@ async function loadGrid(){
   $("#grid").innerHTML = `<table>${head}${rows}</table>`;
 }
 
-$("#who").innerHTML = `<option value="">— 請選擇你的名字 —</option>` + MEMBERS.map(n=>`<option>${esc(n)}</option>`).join("");
+function nameOptions(){ return `<option value="">${T("— 請選擇你的名字 —","— Choose your name —")}</option>` + MEMBERS.map(n=>`<option>${esc(n)}</option>`).join(""); }
+$("#who").innerHTML = nameOptions();
 $("#who").value = store.get("lu_name") || "";
 $("#who").onchange = ()=>{ store.set("lu_name",$("#who").value); fillMine(); };
 $("#code").value = store.get("lu_code") || "";
@@ -449,18 +632,18 @@ $("#code").value = store.get("lu_code") || "";
 $("#form").onsubmit = async e=>{
   e.preventDefault();
   const name = $("#who").value;
-  if (!name){ $("#msg").textContent="請先選擇你的名字"; $("#msg").className="msg err"; return; }
+  if (!name){ $("#msg").textContent=T("請先選擇你的名字","Please choose your name first"); $("#msg").className="msg err"; return; }
   const answers = qsOf(cur).map((_,i)=>$("#q"+i).value.trim());
-  if (!answers.some(a=>a)){ $("#msg").textContent="至少填一題再送出喔"; $("#msg").className="msg err"; return; }
+  if (!answers.some(a=>a)){ $("#msg").textContent=T("至少填一題再送出喔","Please answer at least one question first"); $("#msg").className="msg err"; return; }
   const code = $("#code").value.trim();
   $("#send").disabled = true;
   try{
     await api("POST","/api/submissions",{week:cur+1,name,answers,code});
     store.set("lu_code",code);
-    $("#msg").textContent = "✅ 已送出！之後做完可以隨時回來更新"; $("#msg").className="msg ok";
+    $("#msg").textContent = T("✅ 已送出！之後做完可以隨時回來更新","✅ Submitted! You can come back and update it anytime"); $("#msg").className="msg ok";
     await loadSubs(); loadGrid();
-    $("#msg").textContent = "✅ 已送出！之後做完可以隨時回來更新"; $("#msg").className="msg ok";
-  }catch(err){ $("#msg").textContent = "❌ "+err.message; $("#msg").className="msg err"; }
+    $("#msg").textContent = T("✅ 已送出！之後做完可以隨時回來更新","✅ Submitted! You can come back and update it anytime"); $("#msg").className="msg ok";
+  }catch(err){ $("#msg").textContent = "❌ "+errT(err.message); $("#msg").className="msg err"; }
   $("#send").disabled = false;
 };
 
@@ -496,9 +679,11 @@ async function api(method,url,body){
   return {needCode:false,items:DEMO.filter(s=>s.week===wk)};
 }
 
-$("#earn").innerHTML = EARNINGS.map(e=>`<tr><td>${e[0]}</td><td>${e[1]}</td><td>→</td><td>${e[2]}</td></tr>`).join("");
-const ppl = a => a.map(p=>`<div>${esc(p[0])}<small>${esc(p[1])}</small></div>`).join("");
-$("#advisors").innerHTML = ppl(ADVISORS); $("#coaches").innerHTML = ppl(COACHES);
+function renderOverview(){
+  $("#earn").innerHTML = EARNINGS.map(e=>`<tr><td>${e[0]==="助理經理"?T("助理經理","Assistant Coordinator"):e[0]}</td><td>${e[1]}</td><td>→</td><td>${e[2]}</td></tr>`).join("");
+  const ppl = (a,en) => a.map((p,k)=>`<div>${esc(p[0])}<small>${esc(EN()&&en[k]?en[k]:p[1])}</small></div>`).join("");
+  $("#advisors").innerHTML = ppl(ADVISORS,ADVISORS_EN); $("#coaches").innerHTML = ppl(COACHES,COACHES_EN);
+}
 
 /* ---- 30 名單 ---- */
 const LIST_N = 30;
@@ -517,8 +702,8 @@ function readRows(){
 function countList(){ const c = readRows().filter(x=>x[0]).length; $("#listTag").textContent = `${c} / ${LIST_N}`; }
 function lcred(msgEl){
   const name = $("#lwho").value, pin = $("#lpin").value.trim();
-  if (!name){ msgEl.textContent="請先選擇你的名字"; msgEl.className="msg err"; return null; }
-  if (!/^\d{4,8}$/.test(pin)){ msgEl.textContent="密碼請輸入 4–8 位數字"; msgEl.className="msg err"; return null; }
+  if (!name){ msgEl.textContent=T("請先選擇你的名字","Please choose your name first"); msgEl.className="msg err"; return null; }
+  if (!/^\d{4,8}$/.test(pin)){ msgEl.textContent=T("密碼請輸入 4–8 位數字","PIN must be 4–8 digits"); msgEl.className="msg err"; return null; }
   return {name,pin};
 }
 $("#lwho").innerHTML = $("#who").innerHTML; $("#lwho").value = store.get("lu_name") || "";
@@ -528,17 +713,17 @@ $("#lopen").onclick = async ()=>{
   try{
     const j = await api("POST","/api/list/get",c);
     drawRows(j.items||[]); $("#lbox").hidden = false;
-    $("#lmsg").textContent = (j.items||[]).length ? "✅ 已打開你的名單" : "第一次使用：填好後按儲存，這組密碼就是你的個人密碼";
+    $("#lmsg").textContent = (j.items||[]).length ? T("✅ 已打開你的名單","✅ Your list is open") : T("第一次使用：填好後按儲存，這組密碼就是你的個人密碼","First time here: fill it in and tap Save — this PIN becomes your personal PIN");
     $("#lmsg").className = "msg ok";
-  }catch(e){ $("#lmsg").textContent = "❌ "+e.message; $("#lmsg").className="msg err"; }
+  }catch(e){ $("#lmsg").textContent = "❌ "+errT(e.message); $("#lmsg").className="msg err"; }
 };
 $("#lsave").onclick = async ()=>{
   const c = lcred($("#lmsg2")); if (!c) return;
   $("#lsave").disabled = true;
   try{
     await api("POST","/api/list/save",{...c,items:readRows()});
-    $("#lmsg2").textContent = "✅ 已儲存！"; $("#lmsg2").className="msg ok"; loadBars();
-  }catch(e){ $("#lmsg2").textContent = "❌ "+e.message; $("#lmsg2").className="msg err"; }
+    $("#lmsg2").textContent = T("✅ 已儲存！","✅ Saved!"); $("#lmsg2").className="msg ok"; loadBars();
+  }catch(e){ $("#lmsg2").textContent = "❌ "+errT(e.message); $("#lmsg2").className="msg err"; }
   $("#lsave").disabled = false;
 };
 async function loadBars(){
@@ -563,14 +748,14 @@ $("#swho").onchange = ()=>{ store.set("lu_name",$("#swho").value); fillShare(); 
 function fillShare(){
   const mine = shares.find(x=>x.name===$("#swho").value);
   $("#stext").value = mine ? (mine.answers[0]||"") : "";
-  $("#ssend").textContent = mine ? "更新我的分享" : "送出分享";
+  $("#ssend").textContent = mine ? T("更新我的分享","Update My Sharing") : T("送出分享","Post My Sharing");
 }
 function renderShares(){
-  $("#shareTag").textContent = `${WEEKS[cur].label}・${shares.length} 則`;
+  $("#shareTag").textContent = T(`${wk(cur,"label")}・${shares.length} 則`,`${wk(cur,"label")} · ${shares.length}`);
   const order = n => { const i = MEMBERS.indexOf(n); return i<0?999:i; };
   $("#shares").innerHTML = shares.length ? [...shares].sort((a,b)=>order(a.name)-order(b.name)).map(x=>`
     <div class="sub"><div class="who">${esc(x.name)}<time>${esc((x.updated_at||"").slice(5,16).replace("T"," "))}</time></div>
-    <div class="a">${esc(x.answers[0]||"")}</div></div>`).join("") : `<p class="empty">還沒有人分享，會後會見！</p>`;
+    <div class="a">${esc(x.answers[0]||"")}</div></div>`).join("") : `<p class="empty">${T("還沒有人分享，會後會見！","No sharing yet — see you after the session!")}</p>`;
 }
 async function loadShares(){
   try{ shares = (await api("GET",`/api/submissions?week=${cur+101}`)).items || []; }catch(e){ shares = []; }
@@ -579,17 +764,26 @@ async function loadShares(){
 $("#ssend").onclick = async ()=>{
   const name = $("#swho").value, text = $("#stext").value.trim();
   const m = $("#smsg");
-  if (!name){ m.textContent="請先選擇你的名字"; m.className="msg err"; return; }
-  if (!text){ m.textContent="請寫下你的分享"; m.className="msg err"; return; }
+  if (!name){ m.textContent=T("請先選擇你的名字","Please choose your name first"); m.className="msg err"; return; }
+  if (!text){ m.textContent=T("請寫下你的分享","Please write something to share"); m.className="msg err"; return; }
   $("#ssend").disabled = true;
   try{
     await api("POST","/api/submissions",{week:cur+101,name,answers:[text],code:$("#code").value.trim()});
-    await loadShares(); m.textContent="✅ 已送出！"; m.className="msg ok";
-  }catch(e){ m.textContent="❌ "+e.message; m.className="msg err"; }
+    await loadShares(); m.textContent=T("✅ 已送出！","✅ Posted!"); m.className="msg ok";
+  }catch(e){ m.textContent="❌ "+errT(e.message); m.className="msg err"; }
   $("#ssend").disabled = false;
 };
 
 function refresh(){ renderWeeks(); renderKP(); renderForm(); loadSubs(); $("#smsg").textContent=""; loadShares(); }
+function setLang(l){
+  LANG = l; try{ localStorage.setItem("lu_lang", l); }catch(e){}
+  applyStatic(); renderOverview();
+  ["#who","#lwho","#swho"].forEach(sel=>{ const v = $(sel).value; $(sel).innerHTML = nameOptions(); $(sel).value = v; });
+  ["#msg","#lmsg","#lmsg2","#smsg"].forEach(sel=>{ $(sel).textContent = ""; });
+  renderWeeks(); renderKP(); renderForm(); renderSubs(); renderShares(); fillShare(); loadGrid();
+}
+$("#langBtn").onclick = ()=>setLang(EN() ? "zh" : "en");
+applyStatic(); renderOverview();
 refresh(); loadGrid();
 </script>
 </body>
