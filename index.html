@@ -233,6 +233,23 @@ footer{color:#8A6A4A}
     <div class="weeks" id="weeks"></div>
   </div>
 
+  <div class="card" id="hwCard">
+    <img class="pet" src="img/soda-love.png" alt="">
+    <h2>✍️ 小作業 <span class="tag" id="hwTag"></span></h2>
+    <div id="tasks"></div>
+    <form id="form">
+      <label for="who">我是誰</label>
+      <select id="who" required></select>
+      <div id="qs"></div>
+      <div id="codeBox" hidden>
+        <label for="code">團隊通關碼</label>
+        <input id="code" type="password" autocomplete="off" placeholder="群組公告的通關碼">
+      </div>
+      <button class="btn" id="send" type="submit">交作業</button>
+      <div class="msg" id="msg"></div>
+    </form>
+  </div>
+
   <div class="card keypoints">
     <h2 id="kpTitle">📌 重點整理</h2>
     <div id="kp"></div>
@@ -271,23 +288,6 @@ footer{color:#8A6A4A}
     <button class="btn" id="ssend" type="button">送出分享</button>
     <div class="msg" id="smsg"></div>
     <div class="subs" id="shares" style="margin-top:14px"></div>
-  </div>
-
-  <div class="card" id="hwCard">
-    <img class="pet" src="img/soda-love.png" alt="">
-    <h2>✍️ 小作業 <span class="tag" id="hwTag"></span></h2>
-    <div id="tasks"></div>
-    <form id="form">
-      <label for="who">我是誰</label>
-      <select id="who" required></select>
-      <div id="qs"></div>
-      <div id="codeBox" hidden>
-        <label for="code">團隊通關碼</label>
-        <input id="code" type="password" autocomplete="off" placeholder="群組公告的通關碼">
-      </div>
-      <button class="btn" id="send" type="submit">交作業</button>
-      <div class="msg" id="msg"></div>
-    </form>
   </div>
 
   <div class="card" id="subsCard">
